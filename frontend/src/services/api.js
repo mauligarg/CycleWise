@@ -2,7 +2,10 @@
  * CycleWise API Client Service for MongoDB Backend
  */
 
-const API_BASE = '/api';
+const rawApiUrl = import.meta.env.VITE_API_URL;
+const API_BASE = rawApiUrl
+  ? (rawApiUrl.endsWith('/api') ? rawApiUrl : `${rawApiUrl.replace(/\/$/, '')}/api`)
+  : '/api';
 
 export const checkHealth = async () => {
   try {
@@ -125,7 +128,7 @@ export const seedDatabaseAPI = async () => {
 };
 
 export const loginAPI = async (email, password) => {
-  const res = await fetch('/api/auth/login', {
+  const res = await fetch(`${API_BASE}/auth/login`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -143,7 +146,7 @@ export const loginAPI = async (email, password) => {
 };
 
 export const registerAPI = async (name, email, password, typicalCycleLength) => {
-  const res = await fetch('/api/auth/register', {
+  const res = await fetch(`${API_BASE}/auth/register`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
