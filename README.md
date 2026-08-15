@@ -145,8 +145,39 @@ Ensure you have the following installed on your machine:
 | `PORT` | Port number for the Express server | `5000` |
 | `MONGODB_URI` | Connection URI string for MongoDB database | `mongodb://127.0.0.1:27017/cyclewise` |
 
+### Frontend (`frontend/.env`)
+
+| Variable | Description | Default |
+| :--- | :--- | :--- |
+| `VITE_API_URL` | Production Backend API URL (e.g. `https://cyclewise-backend.onrender.com`) | `''` (falls back to `/api`) |
+
+---
+
+## 🌐 Production Deployment
+
+### 1. Deploy Backend on [Render](https://render.com)
+1. Create a new **Web Service** on Render and connect your GitHub repository `mauligarg/CycleWise`.
+2. Configure settings:
+   - **Root Directory**: `backend`
+   - **Environment**: `Node`
+   - **Build Command**: `npm install`
+   - **Start Command**: `npm start`
+3. Add Environment Variable:
+   - `MONGODB_URI`: Your MongoDB Atlas URI.
+4. Deploy and copy your backend service URL (e.g. `https://cyclewise-backend.onrender.com`).
+
+### 2. Deploy Frontend on [Vercel](https://vercel.com)
+1. Import `mauligarg/CycleWise` into Vercel.
+2. Configure settings:
+   - **Framework Preset**: `Vite`
+   - **Root Directory**: `frontend`
+3. Add Environment Variable:
+   - `VITE_API_URL`: Set to your Render backend URL (e.g. `https://cyclewise-backend.onrender.com`).
+4. Click **Deploy**.
+
 ---
 
 ## 📄 License
 
 This project is licensed under the [MIT License](LICENSE).
+
