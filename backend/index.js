@@ -21,6 +21,11 @@ app.use(express.json());
 // Database connection
 connectDB();
 
+// Root welcome endpoint
+app.get('/', (req, res) => {
+  res.json({ message: 'CycleWise API is running smoothly!' });
+});
+
 // API routes
 app.use('/api/auth', authRoutes);
 app.use('/api/periods', periodRoutes);
