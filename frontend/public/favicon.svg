@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <circle cx="50" cy="50" r="45" fill="#3D2C54" />
+  <path d="M50 20C45 35 25 45 25 60C25 73.8 36.2 85 50 85C63.8 85 75 73.8 75 60C75 45 55 35 50 20Z" fill="url(#dropGrad)" />
+  <circle cx="42" cy="52" r="5" fill="#FFF" opacity="0.4" />
+  <defs>
+    <linearGradient id="dropGrad" x1="25" y1="20" x2="75" y2="85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F4ACB7" />
+      <stop offset="1" stop-color="#9C88FF" />
+    </linearGradient>
+  </defs>
+</svg>
