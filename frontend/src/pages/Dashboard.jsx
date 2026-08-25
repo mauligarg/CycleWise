@@ -9,6 +9,7 @@ import {
   FiInfo
 } from 'react-icons/fi';
 import CycleOverview from '../components/dashboard/CycleOverview';
+import PhaseSummaryCards from '../components/dashboard/PhaseSummaryCards';
 import Modal from '../components/common/Modal';
 import PeriodForm from '../components/tracking/PeriodForm';
 import DailyTracker from '../components/tracking/DailyTracker';
@@ -136,36 +137,7 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Quick Action Grid */}
-      <div className="cw-quick-actions-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
-        {[
-          { icon: FiPlus, label: "Log Period", onClick: () => setIsAddPeriodOpen(true) },
-          { icon: FiEdit3, label: "Log Symptoms", onClick: () => setIsAddSymptomOpen(true) },
-          { icon: FiCalendar, label: "Calendar", onClick: () => navigate("/calendar") },
-          { icon: FiClock, label: "History", onClick: () => navigate("/history") },
-        ].map((a, i) => (
-          <button
-            key={i}
-            onClick={a.onClick}
-            className="cw-chip cw-action-card"
-            style={{
-              background: "var(--bg-surface)",
-              border: "1px solid var(--border-color)",
-              borderRadius: "var(--radius-sm)",
-              padding: "18px 10px",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 8,
-              cursor: "pointer",
-              transition: "all 0.15s ease"
-            }}
-          >
-            <a.icon size={17} color="var(--color-primary)" />
-            <span style={{ fontSize: 12.5, fontWeight: 500, color: "var(--text-main)" }}>{a.label}</span>
-          </button>
-        ))}
-      </div>
+      
 
       {/* Today's Insights Section */}
       <div>
@@ -261,6 +233,9 @@ const Dashboard = () => {
           }}
         />
       </Modal>
+
+      {/* Phase Summary Cards Section */}
+      <PhaseSummaryCards currentPhaseName={stats.currentPhase?.name} currentCycleDay={stats.currentCycleDay} />
 
       <style>{`
         @media (max-width: 860px) {
